@@ -1,0 +1,10 @@
+<div class="row g-3">
+{% for r in reviews %}
+  <div class="col-md-6 col-lg-4 review-card-col"><div class="review-card p-3 h-100 bg-white" data-city="{{ r.city }}">
+    <h6>{{ r.user.first_name|default:"Rider" }} <small class="text-muted">· {{ r.city }}</small></h6>
+    <div class="stars">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+    <p>{{ r.text }}</p>
+    <small class="text-muted">{% if r.verified %}✔ Verified rider · {% endif %}{{ r.created_at|date:"d M Y" }}</small>
+  </div></div>
+{% empty %}<p class="text-center">No reviews yet. <a href="{% url 'reviews' %}#write">Write the first one</a>.</p>{% endfor %}
+</div>

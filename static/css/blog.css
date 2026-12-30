@@ -1,0 +1,369 @@
+/*==========================
+        HERO SLIDER
+==========================*/
+
+.hero .carousel-item{
+    height:550px;
+}
+
+.hero .carousel-item img{
+    width:100%;
+    height:550px;
+    object-fit:cover;
+    filter:brightness(60%);
+}
+
+.carousel-caption{
+    bottom:25%;
+}
+
+.carousel-caption h1{
+    font-size:55px;
+    font-weight:700;
+}
+
+.carousel-caption p{
+    font-size:18px;
+}
+
+/*==========================
+        INTRO
+==========================*/
+
+.blog-intro{
+    padding:70px 0;
+    text-align:center;
+}
+
+.blog-intro h2{
+    font-size:40px;
+    color:#115C39;
+    margin-bottom:15px;
+}
+
+.blog-intro p{
+    color:#666;
+    max-width:700px;
+    margin:auto;
+}
+
+/*==========================
+        SEARCH
+==========================*/
+
+.form-control{
+    height:50px;
+    border-radius:30px;
+}
+
+.btn-primary{
+    height:50px;
+    border-radius:30px;
+}
+
+/*==========================
+      FEATURED BLOG
+==========================*/
+
+.featured-blog{
+    padding:80px 0;
+}
+
+.featured-blog img{
+    width:100%;
+    border-radius:15px;
+}
+
+.featured-blog h2{
+    font-size:36px;
+    margin:20px 0;
+}
+
+.featured-blog p{
+    color:#666;
+    line-height:28px;
+}
+
+/*==========================
+      CATEGORIES
+==========================*/
+
+.bg-light .border{
+    background:#fff;
+    border-radius:12px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.bg-light .border:hover{
+    background:#115C39;
+    color:#fff;
+    transform:translateY(-8px);
+}
+
+/*==========================
+      BLOG SECTION
+==========================*/
+
+.blog-section{
+    padding:80px 0;
+}
+
+.blog-section .card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.blog-section .card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.blog-section img{
+    height:240px;
+    object-fit:cover;
+}
+
+.blog-section h4{
+    font-size:22px;
+    margin:15px 0;
+}
+
+.blog-section p{
+    color:#666;
+    line-height:26px;
+}
+
+.blog-section .btn{
+    border-radius:25px;
+    padding:8px 20px;
+}
+
+
+<!--part-->
+
+/*==========================
+      TRENDING BLOGS
+==========================*/
+
+.bg-light{
+    padding:80px 0;
+}
+
+.bg-light h2{
+    font-size:38px;
+    margin-bottom:40px;
+}
+
+.bg-light .card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.bg-light .card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.bg-light .card img{
+    height:220px;
+    object-fit:cover;
+}
+
+.bg-light .card-body{
+    padding:20px;
+}
+
+.bg-light .card h5{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.bg-light .card p{
+    color:#666;
+}
+
+/*==========================
+        GALLERY
+==========================*/
+
+.gallery img,
+section img.img-fluid{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.gallery img:hover,
+section img.img-fluid:hover{
+    transform:scale(1.05);
+}
+
+/*==========================
+      RIDER REVIEWS
+==========================*/
+
+.card.p-4{
+    border:none;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.card.p-4:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+
+.card.p-4 h5{
+    color:#115C39;
+    margin-bottom:15px;
+}
+
+.card.p-4 p{
+    color:#666;
+    line-height:28px;
+}
+
+/*==========================
+      NEWSLETTER
+==========================*/
+
+.bg-primary{
+    padding:80px 0;
+}
+
+.bg-primary h2{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.bg-primary p{
+    margin-bottom:30px;
+}
+
+.input-group input{
+    height:55px;
+}
+
+.input-group button{
+    padding:0 30px;
+}
+
+/*==========================
+      CTA SECTION
+==========================*/
+
+.btn-lg{
+    padding:14px 35px;
+    border-radius:30px;
+}
+
+.btn-lg:hover{
+    transform:translateY(-4px);
+}
+
+/*==========================
+        COMMON
+==========================*/
+
+section{
+    overflow:hidden;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+.card{
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+h2,h4,h5{
+    font-weight:700;
+}
+
+p{
+    font-size:15px;
+}
+
+/*==========================
+      RESPONSIVE
+==========================*/
+
+@media(max-width:992px){
+
+.hero .carousel-item,
+.hero .carousel-item img{
+    height:420px;
+}
+
+.carousel-caption h1{
+    font-size:38px;
+}
+
+.featured-blog h2{
+    font-size:30px;
+}
+
+.blog-intro h2,
+.bg-light h2,
+.bg-primary h2{
+    font-size:32px;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero .carousel-item,
+.hero .carousel-item img{
+    height:320px;
+}
+
+.carousel-caption{
+    bottom:15%;
+}
+
+.carousel-caption h1{
+    font-size:28px;
+}
+
+.carousel-caption p{
+    font-size:14px;
+}
+
+.blog-intro h2,
+.bg-light h2,
+.bg-primary h2{
+    font-size:26px;
+}
+
+.blog-section img,
+.bg-light .card img,
+.gallery img,
+section img.img-fluid{
+    height:200px;
+}
+
+.featured-blog{
+    text-align:center;
+}
+
+.input-group{
+    flex-direction:column;
+}
+
+.input-group input,
+.input-group button{
+    width:100%;
+    margin-bottom:10px;
+}
+
+}

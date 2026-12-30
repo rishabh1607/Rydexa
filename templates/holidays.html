@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/holidays.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>Holidays</h1><p>Tour packages across India</p></header>
+
+    <main>
+        <p class="col-md-12 px-5">Rydexa offers the best deals on Holidays and you can choose from the wide range of
+            travel itineraries from the largest pool of Holiday plans in India and Abroad. Be in complete peace of mind
+            as we offer you the best in class holiday travel packages and tours exactly as per your travel needs.</p>
+        <p class="col-md-12 px-5">You can also choose to have a customized holiday that shall be designed exclusively
+            for you by our travel experts who have already curated holidays for millions of travellers.</p>
+        <!-- All India Tour Section Start -->
+        <section class="all-india-tour">
+            <h1 class="py-3 text-center border-top border-light">ALL INDIA TOURS</h1>
+            <div class="card-group py-5">
+                <div class="card">
+                    <img loading="lazy" src="{% static 'image/vrindavan.jpg' %}"
+                        class="card-img-top" alt="Image">
+                    <div class="card-body">
+                        <h5 class="card-title">Family Tour Packages</h5>
+                        <a href="{% url 'contact' %}" class="btn btn-success">Read More</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img loading="lazy" src="{% static 'image/camping.png' %}"
+                        class="card-img-top" alt="Image">
+                    <div class="card-body">
+                        <h5 class="card-title">Pilgrimage Holiday Packages</h5>
+                        <a href="{% url 'contact' %}" class="btn btn-success">Read More</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img loading="lazy" src="{% static 'image/adventure.png' %}"
+                        class="card-img-top" alt="Image">
+                    <div class="card-body">
+                        <h5 class="card-title">Wildlife Holiday Packages</h5>
+                        <a href="{% url 'contact' %}" class="btn btn-success">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-group">
+                <div class="card">
+                    <img loading="lazy" src="{% static 'image/trekking.png' %}"
+                        class="card-img-top" alt="Image">
+                    <div class="card-body">
+                        <h5 class="card-title">Rajasthan Holiday Packages</h5>
+                        <a href="{% url 'contact' %}" class="btn btn-success">Read More</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img loading="lazy" src="{% static 'image/bike_tours.png' %}"
+                        class="card-img-top" alt="Image">
+                    <div class="card-body">
+                        <h5 class="card-title">Kerala Holidays</h5>
+                        <a href="{% url 'contact' %}" class="btn btn-success">Read More</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img loading="lazy" src="{% static 'image/camping.png' %}"
+                        class="card-img-top" alt="Image">
+                    <div class="card-body">
+                        <h5 class="card-title">Himachal Holiday Packages</h5>
+                        <a href="{% url 'contact' %}" class="btn btn-success">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- All India Tour Section End -->
+        <!-- Why Choose Us Section Start -->
+        <section class="blog py-5 bg-secondary border-top border-light">
+            <h2 class="py-2 text-center">WHY CHOOSE US?</h2>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><span class="fs-1">D</span> iverse Destinations</h5>
+                                <p class="card-text">Get complete freedom of exploring. Browse through our range of
+                                    Tours pan India and subscribe that makes a sense for you.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><span class="fs-1">V</span> alue for Money</h5>
+                                <p class="card-text">Our tours are affordable and best priced. We have included as much
+                                    as possible to give you the best your hard earned money can buy.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><span class="fs-1">F</span> ast Booking</h5>
+                                <p class="card-text">No hassles of filling up detailed forms. Book a tour in just less
+                                    than 2 minutes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><span class="fs-1">P</span> assionate Travel</h5>
+                                <p class="card-text">Our motto is to make you dreams come true. We bring you unexplored
+                                    places. Realize the unrealized with best in class tours.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Why Choose Us Section End -->
+        <!-- Asked Questions Section Start  -->
+        {% include 'faq.html' %}
+    </main>
+{% endblock %}

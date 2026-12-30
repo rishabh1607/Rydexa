@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RYDEXA</title>
+        <link href="{% static 'css/all.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    {% block css %}{% endblock %}
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- ===================== NAVBAR START ===================== -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="/">
+                <img src="{% static 'image/logo.jpeg' %}" alt="Rydexa Logo">
+            </a>
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Menu -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'activities' %}">Activities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'offers' %}">Offers</a>
+                    </li>
+                    <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Guided Tours
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'pricing' %}">Pricing</a></li>
+                                <li><a class="dropdown-item" href="{% url 'activities' %}">Bike tours</a></li>
+                                <li><a class="dropdown-item" href="{% url 'holidays' %}">Holidays</a></li>
+                                <li><a class="dropdown-item" href="{% url 'travels' %}">Travels</a></li>
+                                <li><a class="dropdown-item" href="{% url 'reviews' %}">Reviews</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </ul>
+                <!-- Right Side -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Login/Register/User info -->
+                    <div class="d-flex align-items-center gap-2">
+                        {% if user.is_authenticated %}
+                            <span class="text-dark fw-bold">Hi, {{ user.first_name|default:user.username }}</span>
+                            <span>|</span>
+                            <a href="{% url 'dashboard' %}" class="text-decoration-none text-success fw-bold">Dashboard</a>
+                            {% if user.is_staff or user.is_superuser %}
+                                <span>|</span>
+                                <a href="{% url 'admin_dashboard' %}" class="text-decoration-none text-primary fw-bold">Admin Panel</a>
+                            {% endif %}
+                            <span>|</span>
+                            <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}<button class="btn btn-link p-0 text-danger text-decoration-none">Logout</button></form>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="text-decoration-none text-dark">
+                                Login
+                            </a>
+                            <span>|</span>
+                            <a href="{% url 'register' %}" class="text-decoration-none text-dark">
+                                Register
+                            </a>
+                        {% endif %}
+                    </div>
+                    <!-- Location Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-success dropdown-toggle" type="button" id="locationBtn"
+                            data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-location-dot me-2"></i>
+                            <span id="cityName">Select City</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="#">Lucknow</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">Delhi</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">Mumbai</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">Varanasi</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">Kanpur</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Global Messages Container -->
+    {% if messages and request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show text-center shadow-sm" role="alert" style="z-index: 1050; position: relative;">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% block content %}{% endblock %}
+ 
+
+<footer class="footer bg-dark text-light" data-aos="fade-up">
+        <div class="container">
+            <div class="row gy-5">
+                <!-- Company -->
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+                    <h3 class="footer-logo">
+                        Rydexa
+                    </h3>
+                    <p>
+                        Explore the world with confidence and unforgettable
+                        travel experiences.
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+919305269120">+91 9305269120</a>
+                    </p>
+                    
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Lucknow, India
+                    </p>
+                </div>
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h5>
+                        Quick Links
+                    </h5>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'pricing' %}">Tours</a></li>
+                        <li><a href="{% url 'activities' %}">Activities</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Activities -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>
+                        Activities
+                    </h5>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'activities' %}">Adventure</a></li>
+                        <li><a href="{% url 'activities' %}">Camping</a></li>
+                        <li><a href="{% url 'activities' %}">Bike Tours</a></li>
+                        <li><a href="{% url 'activities' %}">Water Sports</a></li>
+                    </ul>
+                </div>
+                <!-- Social -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>
+                        Get in Touch
+                    </h5>
+                    <p><a href="{% url 'reviews' %}">Write a review</a></p><p><a href="{% url 'chats' %}">Send a message</a></p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center copyright">
+                © 2026 Rydexa. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/jquery-3.7.0.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    {% block js %}{% endblock %}
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>

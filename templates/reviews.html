@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/reviews.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>Reviews</h1><p>What our riders say</p></header>
+    <main>
+        
+        <section class="py-4">
+            <div class="container">
+                <div class="row align-items-center mb-4 bg-white p-4 rounded">
+                    <div class="col-md-8">
+                        <h4 class="fw-bold">Welcome to our "Customer Reviews" page!</h4>
+                        <p class="text-muted">Here, you'll find honest feedback from our valued customers, sharing their
+                            experiences with Rydexa bikes and services. Their reviews, insights, and ratings
+                            provide
+                            valuable perspectives to help guide your decisions.</p>
+                        <p class="text-muted">We believe in transparency and encourage you to read through the reviews    
+                            to
+                            make an informed decision. If you've already experienced our offerings, feel free to add
+                            your
+                            own review and help others in their journey!</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <img loading="lazy" src="{% static 'image/crvwbg-1.png' %}" width="200" alt="review">
+                    </div>
+                </div>
+                <select id="cityFilter" class="form-select mb-3"><option value="all">All Cities</option>
+{% regroup reviews|dictsort:"city" by city as cities %}{% for c in cities %}<option>{{ c.grouper }}</option>{% endfor %}</select>
+{% include 'review_cards.html' %}
+<div class="ask-box" id="write"><h3>Write a review</h3>
+{% if user.is_authenticated %}<form method="post" action="{% url 'add_review' %}">{% csrf_token %}
+<input name="city" class="form-control mb-2" placeholder="City or village" maxlength="60" required>
+<select name="rating" class="form-select mb-2"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+<textarea name="text" class="form-control mb-2" placeholder="Your experience" maxlength="600" required></textarea>
+<button class="btn btn-success">Submit Review</button></form>
+{% else %}<p><a href="{% url 'login' %}?next={% url 'reviews' %}">Login</a> to write a review.</p>{% endif %}</div>
+            </div>
+        </section>
+        <a href="/" class="faq-btn text-success" hidden>FAQs</a>
+    </main>
+{% endblock %}
+   

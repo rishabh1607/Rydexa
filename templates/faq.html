@@ -1,0 +1,19 @@
+<section class="faq container" id="faq">
+  <h2 class="section-heading">Frequently Asked Questions</h2>
+  <input type="search" id="faqSearch" class="form-control mb-3" placeholder="Search questions...">
+  <div class="accordion" id="faqList">
+    {% for f in faqs %}
+    <div class="accordion-item">
+      <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ f.id }}">{{ f.question }}</button></h3>
+      <div id="faq{{ f.id }}" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">{{ f.answer|linebreaksbr }}</div></div>
+    </div>
+    {% empty %}<p class="text-center p-3">No questions yet.</p>{% endfor %}
+  </div>
+  <form method="post" action="{% url 'ask_question' %}" class="ask-box">
+    {% csrf_token %}
+    <h3>Still have a question?</h3>
+    <input name="name" class="form-control" placeholder="Your name" maxlength="100" required>
+    <textarea name="question" class="form-control" placeholder="Your question" maxlength="300" required></textarea>
+    <button class="btn btn-success">Ask Question</button>
+  </form>
+</section>

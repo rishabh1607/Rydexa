@@ -1,0 +1,19 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block content %}
+<header class="page-hero"><h1>Message Us</h1><p>Send us your query</p></header>
+
+    <main>
+        <section class="chat-section">
+            <div class="chat-box">
+                <h2>Contact Us</h2>
+                <form method="post">{% csrf_token %}
+                    <input name="name" required type="text" placeholder="Your Name">
+                    <input name="mobile" required pattern="[6-9][0-9]{9}" type="tel" placeholder="Mobile Number">
+                    <textarea name="message" required placeholder="Your Message">{% if request.GET.about %}I want to know about {{ request.GET.about }}.{% endif %}</textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}

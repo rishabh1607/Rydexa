@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/register.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+    <main class="register-page">
+        <div class="register-box">
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} text-center" style="font-size: 14px; margin-bottom: 15px; padding: 10px; border-radius: 8px;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <h1>Create Account</h1>
+            <p class="register-subtitle">
+                Join Rydexa and start your ride
+            </p>
+            <form action="{% url 'register' %}" method="POST">
+                {% csrf_token %}
+                <input type="text" name="fullname" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="text" name="mobile" placeholder="Mobile Number" required>
+                <input type="password" name="password" placeholder="Create Password" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                <label class="terms">
+                    <input type="checkbox" required>
+                    I agree to Terms & Conditions
+                </label>
+                <input type="submit" value="Create Account" class="register-btn">
+            </form>
+            <div class="register-divider">
+                OR Continue With
+            </div>
+            <div class="register-social">
+                <button type="button" class="" disabled title="Coming soon"><i class="fa-brands fa-google"></i> Google</button>
+                <button type="button" class="" disabled title="Coming soon"><i class="fa-brands fa-apple "></i> Apple</button>
+            </div>
+            <p class="register-bottom">
+                Already have an account?
+                <a href="{% url 'login' %}">
+                    Sign In
+                </a>
+            </p>
+        </div>
+    </main>
+{% endblock %}
+    

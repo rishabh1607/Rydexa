@@ -1,0 +1,362 @@
+ .suraj {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+        /*area*/
+
+        .location{
+    width:100%;
+    padding:60px 5%;
+    background:#f5f5f5;
+}
+
+.location h2{
+    text-align:center;
+    font-size:38px;
+    color:#222;
+    margin-bottom:40px;
+}
+
+.location-box{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:45px;
+}
+
+.place{
+    width:160px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.place img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #115C39;
+}
+
+.place p{
+    margin-top:15px;
+    font-size:24px;
+    color:#333;
+}
+
+.place:hover{
+    transform:translateY(-6px);
+}
+
+.place:hover img{
+    box-shadow:0 8px 18px rgba(13,110,253,.3);
+}
+
+/*bike_buy*/
+
+
+
+.bikes{
+    width:100%;
+    background:#f5f5f5;
+    padding:50px 20px;
+}
+
+.bikes h2{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:40px;
+    color:#222;
+}
+
+.bike-box{
+    width:90%;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.bike-card{
+    width:240px;
+    background:#fff;
+    border-radius:10px;
+    text-align:center;
+    padding:20px;
+    border:1px solid #ddd;
+    transition:.3s;
+}
+
+.bike-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+.bike-card img{
+    width:180px;
+    height:120px;
+    object-fit:contain;
+}
+
+.bike-card h3{
+    margin:15px 0 8px;
+    font-size:20px;
+    color:#222;
+}
+
+.bike-card p{
+    font-size:22px;
+    color:#115C39;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.bike-card a{
+    display:inline-block;
+    text-decoration:none;
+    background:#115C39;
+    color:white;
+    padding:10px 28px;
+    border-radius:5px;
+}
+
+.bike-card a:hover{
+    background:#011010;
+}
+
+/*blog*/
+
+.blog-section {
+    width: 90%;
+    margin: 70px auto;
+}
+
+.blog-section h2 {
+    text-align: center;
+    color: #115C39;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.blog-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.blog-card {
+    width: 31%;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .15);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px 10px 0 0;
+}
+
+.blog-content {
+    padding: 20px;
+}
+
+.blog-content h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.blog-content p {
+    font-size: 16px;
+    color: #666;
+    line-height: 25px;
+    margin-bottom: 20px;
+}
+
+.blog-content a {
+    text-decoration: none;
+    background: #115C39;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 5px;
+}
+
+.blog-content a:hover {
+    background: #000;
+}
+
+/*faqqqq*/
+
+
+
+
+.bhai{
+    width:85%;
+    margin:60px auto;
+}
+
+.bhai h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:35px;
+}
+
+.bhai{
+    background:#115c39;
+    border:1px solid #d7ecee;
+    border-radius:12px;
+    margin-bottom:18px;
+}
+
+.bhai input{
+    display:none;
+}
+
+.question{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    cursor:pointer;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.question b{
+    color:#e21732;
+    font-size:30px;
+}
+
+.answer{
+    display:none;
+    padding:0 20px 20px;
+    color:#eff3f5;
+    line-height:28px;
+}
+
+.box input:checked + .question + .answer{
+    display:block;
+}
+
+.box input:checked + .question b{
+    font-size:0;
+}
+
+.box input:checked + .question b::after{
+    content:"−";
+    font-size:30px;
+    color:#d81b1b;
+}
+
+/*provide*/
+
+
+
+.why-rydexa{
+    padding:80px 8%;
+    background:#f8fafc;
+}
+
+.why-rydexa h2{
+    text-align:center;
+    font-size:40px;
+    color:#0f172a;
+    margin-bottom:60px;
+    font-weight:700;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.feature-box{
+    background:#fff;
+    padding:40px 25px;
+    border-radius:18px;
+    text-align:center;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 35px rgba(0,0,0,.15);
+}
+
+.feature-box i{
+    width:90px;
+    height:90px;
+    line-height:90px;
+    font-size:40px;
+    border-radius:50%;
+    background:#115C39;
+    color:#fff;
+    margin-bottom:25px;
+}
+
+.feature-box h3{
+    font-size:26px;
+    margin-bottom:12px;
+    color:#111827;
+}
+
+.feature-box p{
+    color:#6b7280;
+    line-height:1.8;
+}
+
+
+    .why-rydexa h2{
+        font-size:30px;
+    }
+
+
+    /*total*/
+
+    /* COUNTER SECTION */
+
+.counter{
+    width:90%;
+    margin:90px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.counter-left{
+    width:48%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    row-gap:60px;
+}
+
+.count-box{
+    text-align:center;
+}
+
+.count-box h2{
+    font-size:62px;
+    color:#115c39;      /* Primary Color */
+    font-weight:500;
+    margin-bottom:10px;
+}
+
+.count-box p{
+    font-size:20px;
+    color:#222;
+}
+
+.counter-right{
+    width:48%;
+}
+
+.counter-right img{
+    width:100%;
+    height:470px;
+    object-fit:cover;
+    display:block;
+}

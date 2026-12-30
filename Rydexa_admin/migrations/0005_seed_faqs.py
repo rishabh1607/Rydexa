@@ -1,0 +1,15 @@
+from django.db import migrations
+
+DATA = [('How can I rent a bike from Rydexa?', 'Choose a bike, select pickup and return dates and confirm the booking. Our admin then verifies it.'), ('What is a guided motorcycle tour?', 'Guided Motorcycle Tours are the organized motorcycle trips and supported by an experienced Ride Captain, Backup Vehicle, and Mechanic. It is a complete package bike trip. This also generally includes accommodation, food, bonfires, and experiences. Please see the Motorcycle Tour Itinerary for complete details.'), ('What is Package A, B, C etc. It is hard to understand.', 'Please look for the description of the package for any package you select. For example, Package A - (Rider With Rented Bullet) means package includes the bike from us. Please refer Package Policy for complete details.'), ('Will you give me a Motorcycle to ride?', 'Yes, We shall offer you a cruiser bike to take a ride for the complete tour provided you selected the package which includes a bike from us. If someone in the group wants to come with his/ her own motorcycle, we do allow.'), ('How to reserve a tour with you?', 'We shall need 25% amount of the tour for booking and rest of the amount must be clear 30 days before the scheduled departure of the tour.'), ('We are a large group. Shall you offer any discounts for us?', 'We love to give discounts. Please send us your details and we shall offer you what others can only imagine.'), ('What is the cancelation policy if I want to cancel the tour later?', 'Non Refundable Amount Rs.5,000 per person. From 60 to 45 days before commencement of the tour 25 %. From 45 to 30 days before commencement of the tour 50 %. Below 30 days or not traveling 100 %.'), ('Is there any security deposit for the motorcycles we shall take?', 'Yes, you shall need to make a deposit of INR 10,000 per person at the time of receiving the bike. However, pillions do not have to make any deposit.'), ('What documents are required from riders participating?', 'All riders participating must be in possession of a valid driving license to enable them to drive motorcycles in India. International participants must be in possession of an International driving license. This shall be checked before the start of the tour. Anyone not having a driving license shall not be allowed to participate. You shall also need to submit copies of valid address proofs of all the participants.'), ('Your price is higher than others. Why?', "Please be aware that a good experience comes at a fair price. We can match any competitor's price for the same experience. Send us your concern from the Contact page.")]
+
+
+def seed(apps, schema_editor):
+    FAQ = apps.get_model('Rydexa_admin', 'FAQ')
+    for order, (question, answer) in enumerate(DATA, 1):
+        FAQ.objects.get_or_create(question=question, defaults={
+            'answer': answer, 'order': order, 'is_published': True})
+
+
+class Migration(migrations.Migration):
+    dependencies = [('Rydexa_admin', '0004_faq')]
+    operations = [migrations.RunPython(seed, migrations.RunPython.noop)]

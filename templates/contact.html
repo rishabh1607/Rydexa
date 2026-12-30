@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/contact.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>Contact Us</h1><p>We are here to help</p></header>
+    <main>
+        <section class="top-info-section">
+            <div class="info-card">
+                <div class="icon-wrapper"><i class="fas fa-map-marker-alt"></i></div>
+                <p>Arya Samaj Bhavan Katra Abdul<br>Gani Fatehpur, Uttar Pradesh<br>India - 212601</p>
+            </div>
+            <div class="divider"></div>
+            <div class="info-card">
+                <div class="icon-wrapper"><i class="fas fa-envelope"></i></div>
+                <a href="#" class="link">Sales Team</a>
+                <a href="#" class="link">Support Team</a>
+            </div>
+            <div class="divider"></div>
+            <div class="info-card">
+                <div class="icon-wrapper"><i class="fas fa-phone-alt"></i></div>
+                <a href="tel:+918853547005" class="link">+91 9305269120</a>
+                <p>Calling hours:<br><span class="time-highlight">(09:00 am - 06:00 pm)</span></p>
+            </div>
+        </section>
+        <!-- Map Section -->
+        <section class="map-section">
+            <!-- Google Maps Embed -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14232.883777526955!2d80.821424!3d26.921344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399956d400000000%3A0x0!2zMjbCsDU1JzE2LjgiTiA4MMKwNDknMTcuMSJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+        <!-- Call to Action Banner -->
+        <section class="cta-banner">
+            <div class="cta-text">
+                <h2>Grow your business with Rydexa.</h2>
+                <p>List your bike and become a member of Rydexa family.</p>
+            </div>
+            <a class="dealer-btn" href="{% url 'login' %}"><i class="fas fa-lock"></i> Dealer Login</a>
+        </section>
+        <div class="contact-float">
+            <a href="{% url 'chats' %}">Chats</a>
+        </div>
+    </main>
+{% endblock %}
+    

@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/holidays.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>Travels</h1><p>All India tours</p></header>
+    <main>
+
+         <section class="all-india-tour">
+        
+        <div class="card" style="width: 30%; margin: auto;">
+            <img loading="lazy" src="{% static 'image/day_trips.png' %}"
+                class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">LEH LADAKH CAR TRIP</h5>
+                <a href="{% url 'contact' %}" class="btn btn-primary">More Info</a>
+            </div>
+        </div>
+        <div class="custom-ride py-3 text-center bg-dark border-bottom border-top border-light">
+            <h3 class="py-2 text-center text-light">LOOKING FOR CUSTOM-MADE TRAVEL TRIP?</h3>
+            <p class="fw-bold  text-center text-secondary">Plan your own trip and save big travel bucks</p>
+            <a href="{% url 'contact' %}" class="btn btn-primary">GET STARTED</a>
+        </div>
+        </section>
+        <!-- All India Tour Section End -->
+
+        <!-- Why Choose Us Section Start -->
+            <section class="blog py-5 bg-secondary">
+            <h2 class="py-2 text-center">WHY CHOOSE US?</h2>
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-xl-3">
+                            <div class="card">
+
+                                <div class="card-body">
+                                    <h5 class="card-title"><span class="fs-1">D</span> iverse Destinations</h5>
+                                    <p class="card-text">Get complete freedom of exploring. Browse through our range of Tours pan India and subscribe that makes a sense for you.</p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3">
+                            <div class="card">
+
+                                <div class="card-body">
+                                    <h5 class="card-title"><span class="fs-1">V</span> alue for Money</h5>
+                                    <p class="card-text">Our tours are affordable and best priced. We have included as much as possible to give you the best your hard earned money can buy.</p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3">
+                            <div class="card">
+
+                                <div class="card-body">
+                                    <h5 class="card-title"><span class="fs-1">F</span> ast Booking</h5>
+                                    <p class="card-text">No hassles of filling up detailed forms. Book a tour in just less than 2 minutes.</p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title"><span class="fs-1">P</span> assionate Travel</h5>
+                                    <p class="card-text">Our motto is to make you dreams come true. We bring you unexplored places. Realize the unrealized with best in class tours.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Why Choose Us Section End -->
+
+            <!-- Asked Questions Section Start  -->
+            {% include 'faq.html' %}
+    </main>
+{% endblock %}
+   

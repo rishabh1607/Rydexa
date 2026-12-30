@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/owl.carousel.min.css' %}" rel="stylesheet"><link href="{% static 'css/owl.theme.default.min.css' %}" rel="stylesheet"><link href="{% static 'css/pricing.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>Pricing</h1><p>Simple and transparent</p></header>
+  <main>
+    <section class="--portfolio py-3">
+      <div class="container">
+        <div class="row">
+          <h2 class="fw-bold mb-4" style="text-align: center;"><span class="text-danger">India's</span> largest Bike collection</h2>
+          <div class="owl-carousel owl-theme">
+            {% for bike in bikes %}
+            <div class="card border border-yellow shadow-lg">
+              <a href="{% url 'book_bike' bike.id %}"><img loading="lazy" src="{% static 'image/' %}{{ bike.image_name }}" class="card-img-top" alt="{{ bike.name }}" style="height: 180px; object-fit: contain;"></a>
+              <div class="card-body text-center border border-success shadow-lg">
+                <h5 class="card-title fw-bold">{{ bike.name }}</h5>
+                <a href="{% url 'book_bike' bike.id %}" class="btn btn-success">Rent Now</a>
+              </div>
+            </div>
+            {% empty %}
+            <p class="text-center w-100">No bikes available.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium section -->
+    <section class="blog py-4">
+      <div class="container">
+        <div class="row">
+          <h2 class="fw-bold mb-4" style="text-align: center;"><span class="text-danger">Our Premium</span> Bikes</h2>
+          {% for bike in premium_bikes %}
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border border-danger shadow-lg h-100">
+              <h5 class="card-title fw-bold text-center pt-3">{{ bike.name }}</h5>
+              <a href="{% url 'book_bike' bike.id %}"><img loading="lazy" src="{% static 'image/' %}{{ bike.image_name }}" class="card-img-top" alt="{{ bike.name }}" style="height: 180px; object-fit: contain;"></a>
+              <div class="card-body text-center">
+                <p class="fw-bold text-success">₹{{ bike.price_per_day|floatformat:0 }} /Day</p>
+                {% if bike.price_per_week %}
+                <p class="text-center">₹{{ bike.price_per_week|floatformat:0 }} /week</p>
+                {% endif %}
+                {% if bike.price_per_month %}
+                <p class="text-center">₹{{ bike.price_per_month|floatformat:0 }} /month</p>
+                {% endif %}
+                <a href="{% url 'book_bike' bike.id %}" class="btn btn-success mt-2">Rent Now</a>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <p class="text-center w-100">No premium bikes available.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Standard section -->
+    <section class="blog py-5">
+      <div class="container">
+        <div class="row">
+          <h2 class="fw-bold mb-4" style="text-align: center;"><span class="text-primary">Our Standard</span> Bikes & Scooters</h2>
+          {% for bike in standard_bikes %}
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border border-primary shadow-lg h-100">
+              <h5 class="card-title fw-bold text-center pt-3">{{ bike.name }}</h5>
+              <a href="{% url 'book_bike' bike.id %}"><img loading="lazy" src="{% static 'image/' %}{{ bike.image_name }}" class="card-img-top" alt="{{ bike.name }}" style="height: 180px; object-fit: contain;"></a>
+              <div class="card-body text-center">
+                <p class="fw-bold text-success">₹{{ bike.price_per_day|floatformat:0 }} /Day</p>
+                {% if bike.price_per_week %}
+                <p class="text-center">₹{{ bike.price_per_week|floatformat:0 }} /week</p>
+                {% endif %}
+                {% if bike.price_per_month %}
+                <p class="text-center">₹{{ bike.price_per_month|floatformat:0 }} /month</p>
+                {% endif %}
+                <a href="{% url 'book_bike' bike.id %}" class="btn btn-success mt-2">Rent Now</a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          {% for bike in scooties %}
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border border-primary shadow-lg h-100">
+              <h5 class="card-title fw-bold text-center pt-3">{{ bike.name }}</h5>
+              <a href="{% url 'book_bike' bike.id %}"><img loading="lazy" src="{% static 'image/' %}{{ bike.image_name }}" class="card-img-top" alt="{{ bike.name }}" style="height: 180px; object-fit: contain;"></a>
+              <div class="card-body text-center">
+                <p class="fw-bold text-success">₹{{ bike.price_per_day|floatformat:0 }} /Day</p>
+                {% if bike.price_per_week %}
+                <p class="text-center">₹{{ bike.price_per_week|floatformat:0 }} /week</p>
+                {% endif %}
+                {% if bike.price_per_month %}
+                <p class="text-center">₹{{ bike.price_per_month|floatformat:0 }} /month</p>
+                {% endif %}
+                <a href="{% url 'book_bike' bike.id %}" class="btn btn-success mt-2">Rent Now</a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Services section -->
+    <div class="container my-5">
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="row g-0 align-items-center h-100 p-3">
+              <div class="col-4">
+                <img loading="lazy" src="{% static 'image/helmet.jpg' %}" class="img-fluid rounded" alt="Helmet">
+              </div>
+              <div class="col-8">
+                <div class="card-body py-0">
+                  <h5 class="card-title fw-bold">Helmet Included</h5>
+                  <p class="card-text text-muted small mb-0">Safety is our absolute priority.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="row g-0 align-items-center h-100 p-3">
+              <div class="col-4">
+                <img loading="lazy" src="{% static 'image/insurance.png' %}" class="img-fluid rounded" alt="Insurance">
+              </div>
+              <div class="col-8">
+                <div class="card-body py-0">
+                  <h5 class="card-title fw-bold">Insurance Covered</h5>
+                  <p class="card-text text-muted small mb-0">Ride with complete peace of mind.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="row g-0 align-items-center h-100 p-3">
+              <div class="col-4">
+                <img loading="lazy" src="{% static 'image/24.jpg' %}" class="img-fluid rounded" alt="24 Support">
+              </div>
+              <div class="col-8">
+                <div class="card-body py-0">
+                  <h5 class="card-title fw-bold">24*7 Support</h5>
+                  <p class="card-text text-muted small mb-0">We are always here to help you.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mt-3">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="row g-0 align-items-center h-100 p-3">
+              <div class="col-4">
+                <img loading="lazy" src="{% static 'image/fuel-gas.jpg' %}" class="img-fluid rounded" alt="Fuel Policy">
+              </div>
+              <div class="col-8">
+                <div class="card-body py-0">
+                  <h5 class="card-title fw-bold">Fuel Policy</h5>
+                  <p class="card-text text-muted small mb-0">Full-to-Full fuel tank policy.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mt-3">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="row g-0 align-items-center h-100 p-3">
+              <div class="col-4">
+                <img loading="lazy" src="{% static 'image/security.jpg' %}" class="img-fluid rounded" alt="Security Deposit">
+              </div>
+              <div class="col-8">
+                <div class="card-body py-0">
+                  <h5 class="card-title fw-bold">Security Deposit</h5>
+                  <p class="card-text text-muted small mb-0">Refundable deposit of ₹2000 per bike.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mt-3">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="row g-0 align-items-center h-100 p-3">
+              <div class="col-4">
+                <img loading="lazy" src="{% static 'image/flexible.jpg' %}" class="img-fluid rounded" alt="Flexible Booking">
+              </div>
+              <div class="col-8">
+                <div class="card-body py-0">
+                  <h5 class="card-title fw-bold">Flexible Booking</h5>
+                  <p class="card-text text-muted small mb-0">Extend easily or switch plans anytime.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="d-grid gap-2 col-6 mx-auto my-5">
+      <a href="#top" class="btn btn-success btn-lg shadow-sm">Book Your Ride Today</a>
+    </div>
+  </main>
+{% endblock %}
+{% block js %}<script src="{% static 'js/owl.carousel.min.js' %}"></script>{% endblock %}

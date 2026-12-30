@@ -1,0 +1,297 @@
+/* General Reset & Fonts */
+
+
+
+
+/* Top Information Section */
+.top-info-section {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background: #ffffff;
+    padding: 30px 5%;
+    margin: 15px auto;
+    max-width: 1200px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+}
+
+.info-card {
+    text-align: center;
+    flex: 1;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon-wrapper {
+    font-size: 26px;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.info-card .link {
+    display: block;
+    font-size: 14px;
+    color: #007bff;
+    text-decoration: none;
+    margin-bottom: 3px;
+    transition: color 0.2s;
+}
+
+.info-card .link:hover {
+    color: #115C39;
+    text-decoration: underline;
+}
+
+.time-highlight {
+    color: #d9534f;
+    font-size: 13px;
+}
+
+.divider {
+    width: 1px;
+    height: 70px;
+    background-color: #e0e0e0;
+}
+
+/* Map Section */
+.map-section {
+    width: 100%;
+    margin-bottom: -5px; /* Removes space between map and banner */
+}
+
+.map-section iframe {
+    width: 100%;
+    height: 450px;
+    border: none;
+}
+
+/* Call To Action Banner */
+.cta-banner {
+    background: linear-gradient(135deg, #115C39);
+    color: #ffffff;
+    padding: 30px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta-text h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.cta-text p {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* Premium Button Styling */
+.dealer-btn {
+    background-color: #8cc63f;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dealer-btn:hover {
+    background-color: #7bb530;
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Footer Styling */
+footer {
+    background-color: #ffffff;
+    padding: 40px 10%;
+    display: flex;
+    justify-content: flex-start;
+    gap: 100px;
+}
+
+
+
+
+
+
+
+.support-col h4 {
+    margin-bottom: 5px;
+    font-size: 15px;
+    color: #333;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.social-links a {
+    color: #00b4db;
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px) scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+    .top-info-section, .cta-banner, footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+    .divider {
+        width: 80%;
+        height: 1px;
+    }
+    footer {
+        gap: 40px;
+    }
+}
+
+.contact-float{
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999;
+}
+
+.contact-float a{
+    display: block;
+    background: #115C39;
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px 12px;
+    border-radius: 10px 0 0 10px;
+
+    /* Vertical Text */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    transition: 0.3s;
+}
+
+.contact-float a:hover{
+    background: #115C39;
+    padding-left: 18px;
+}
+
+/*chats*/
+
+
+/* Full Page Background */
+.chat-section{
+    width: 100%;
+    min-height: 100vh;
+
+    /* Change Image Here */
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                url("../image/loginbg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Chat Box */
+.chat-box{
+    width: 400px;
+    padding: 35px;
+    border-radius: 18px;
+
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+
+    color: #fff;
+}
+
+/* Heading */
+.chat-box h2{
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 32px;
+    color: #fff;
+}
+
+/* Inputs */
+.chat-box input,
+.chat-box textarea{
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+}
+
+.chat-box input::placeholder,
+.chat-box textarea::placeholder{
+    color: #ddd;
+}
+
+.chat-box textarea{
+    resize: none;
+    height: 120px;
+}
+
+/* Button */
+.chat-box button{
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #ff7a00;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.chat-box button:hover{
+    background: #e56d00;
+}

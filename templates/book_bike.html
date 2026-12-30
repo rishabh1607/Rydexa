@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<header class="page-hero"><h1>Book Your Ride</h1><p>Pick your dates</p></header>
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Glassmorphism styling card -->
+            <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.9); border-radius: 20px; overflow: hidden;">
+                <div class="row g-0">
+                    <!-- Left: Image Section -->
+                    <div class="col-md-6 bg-dark d-flex align-items-center justify-content-center p-4 position-relative" style="min-height: 350px;">
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-success text-uppercase px-3 py-2" style="font-size: 12px; border-radius: 20px;">
+                                {{ bike.get_bike_type_display }}
+                            </span>
+                        </div>
+                        <img loading="lazy" src="{% static 'image/' %}{{ bike.image_name }}" class="img-fluid rounded" alt="{{ bike.name }}" style="max-height: 300px; object-fit: contain;">
+                    </div>
+                    
+                    <!-- Right: Form Section -->
+                    <div class="col-md-6 p-5">
+                        <h2 class="fw-bold mb-1 text-dark">{{ bike.name }}</h2>
+                        <p class="text-success fw-bold mb-4" style="font-size: 24px;">₹{{ bike.price_per_day|floatformat:0 }} <span class="text-muted" style="font-size: 14px; font-weight: normal;">/ day</span></p>
+                        
+                        {% if bike.description %}
+                            <p class="text-muted mb-4" style="font-size: 15px; line-height: 1.6;">{{ bike.description }}</p>
+                        {% endif %}
+                        
+                        <form action="{% url 'book_bike' bike.id %}" method="POST" id="bookingForm">
+                            {% csrf_token %}
+                            <div class="row g-3 mb-4">
+                                <div class="col-sm-6">
+                                    <label for="start_date" class="form-label fw-semibold text-secondary">Pickup Date</label>
+                                    <input type="date" class="form-control form-control-lg border-2" id="start_date" name="start_date" required style="border-radius: 10px;">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="end_date" class="form-label fw-semibold text-secondary">Return Date</label>
+                                    <input type="date" class="form-control form-control-lg border-2" id="end_date" name="end_date" required style="border-radius: 10px;">
+                                </div>
+                            </div>
+                            
+                            <!-- Dynamic summary card -->
+                            <div class="p-3 bg-light rounded-3 mb-4 border border-secondary border-opacity-10 d-none" id="priceSummary">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Rental Duration:</span>
+                                    <span class="fw-bold text-dark" id="rentalDays">0 days</span>
+                                </div>
+                                <div class="d-flex justify-content-between pt-2 border-top">
+                                    <span class="fw-semibold text-dark">Total Amount:</span>
+                                    <span class="fw-bold text-success" id="totalAmount" style="font-size: 18px;">₹0</span>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success btn-lg w-100 shadow" style="border-radius: 12px; font-weight: 600;">
+                                Confirm & Book Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const startDateInput = document.getElementById("start_date");
+        const endDateInput = document.getElementById("end_date");
+        const priceSummary = document.getElementById("priceSummary");
+        const rentalDaysSpan = document.getElementById("rentalDays");
+        const totalAmountSpan = document.getElementById("totalAmount");
+        
+        const day = {{ bike.price_per_day|stringformat:"s" }}, week = {{ bike.price_per_week|default:0|stringformat:"s" }}, month = {{ bike.price_per_month|default:0|stringformat:"s" }};
+        function price(n){ const w=week||day*7, m=month||day*30, part=d=>Math.min(Math.floor(d/7)*w+Math.min((d%7)*day,w), m); return Math.floor(n/30)*m+part(n%30); }
+        
+        // Set minimum dates (cannot book in the past)
+        const today = new Date().toLocaleDateString('en-CA');
+        startDateInput.min = today;
+        
+        startDateInput.addEventListener("change", function() {
+            endDateInput.min = startDateInput.value;
+            calculatePrice();
+        });
+        
+        endDateInput.addEventListener("change", calculatePrice);
+        
+        function calculatePrice() {
+            const startVal = startDateInput.value;
+            const endVal = endDateInput.value;
+            
+            if (startVal && endVal) {
+                const startDate = new Date(startVal);
+                const endDate = new Date(endVal);
+                
+                const timeDiff = endDate.getTime() - startDate.getTime();
+                const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                
+                if (dayDiff > 0) {
+                    priceSummary.classList.remove("d-none");
+                    rentalDaysSpan.textContent = dayDiff + " day" + (dayDiff > 1 ? "s" : "");
+                    const totalCost = price(dayDiff);
+                    totalAmountSpan.textContent = "₹" + totalCost.toLocaleString('en-IN', {maximumFractionDigits: 0});
+                } else {
+                    priceSummary.classList.add("d-none");
+                }
+            } else {
+                priceSummary.classList.add("d-none");
+            }
+        }
+    });
+</script>
+{% endblock %}

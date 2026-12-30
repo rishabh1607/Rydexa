@@ -1,0 +1,142 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block css %}<link href="{% static 'css/index.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<!-- HERO section-->
+<main>
+        <!-- front  section start-->
+        <section class=" container-fluid p-0">
+            <div class="position">
+                <div class="position-relative">
+                    <img loading="lazy" src="{% static 'image/lko.png' %}" class="img-fluid w-100" style="height:650px; 
+            object-fit:cover;">
+                    <div class="position-absolute top-50 start-0 translate-middle-y ms-5">
+                        <p class="text-uppercase text-success fw-bold">Rent Bikes in Lucknow</p>
+                        <h1 class="display-1 fw-bold">RIDE MORE.<br>
+                            <span class="text-success">PAY LESS.</span>
+                        </h1>
+                        <p class="lead mt-4">
+                            Rent from Lucknow's Largest Fleet of Bike.<br>
+                            Most Trusted by Millions.
+                        </p>
+                        <a href="{% url 'pricing' %}" class="btn btn-outline-dark btn-lg rounded-pill px-5 mt-3 ms-3">Start Riding</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--front section end-->
+        <div class="ticker"><span>🤝 Trusted by Riders Across Lucknow ✦ 🏍️ Premium Bikes ✦ ⛑️ Safety First ✦ 💯 Quality You Can Trust</span></div>
+        <!--provide section start-->
+        <section class="why-rydexa">
+            <div class="container">
+                <h2>Our Features</h2>
+                <div class="features">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        <h3>Premium Bikes</h3>
+                        <p>Well-maintained bikes for a smooth and comfortable ride.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                        <h3>Free Helmet</h3>
+                        <p>Safety comes first. Every ride includes a quality helmet.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <h3>Secure Payment</h3>
+                        <p>100% secure online payment with trusted gateways.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>24/7 Support</h3>
+                        <p>Our team is available anytime to assist your journey.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>Verified Bikes</h3>
+                        <p>Every bike is inspected before every rental.</p>
+                    </div>
+                    <div class="feature-box">
+                        <i class="fa-solid fa-wallet"></i>
+                        <h3>Affordable Prices</h3>
+                        <p>Best rental plans with no hidden charges.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Provide section end -->
+        <!--total start-->
+        <section class="counter">
+            <div class="counter-left">
+                <div class="count-box">
+                    <h2>500+</h2>
+                    <p>Premium Bikes</p>
+                </div>
+                <div class="count-box">
+                    <h2>10,000+</h2>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="count-box">
+                    <h2>50,000+</h2>
+                    <p>Rides Completed</p>
+                </div>
+                <div class="count-box">
+                    <h2>24×7</h2>
+                    <p>Customer Support</p>
+                </div>
+            </div>
+            <div class="counter-right">
+                <img loading="lazy" src="{% static 'image/total.png' %}" alt="total">
+            </div>
+        </section>
+        <!--total end-->
+        {% include 'faq.html' %}
+        <!--bike buy start-->
+        <section class="bikes">
+            <h2>Premium Bikes in Lucknow</h2>
+            <div class="bike-box">
+                {% for bike in premium_bikes %}
+                <div class="bike-card">
+                    <a href="{% url 'book_bike' bike.id %}"><img loading="lazy" src="{% static 'image/' %}{{ bike.image_name }}" alt="{{ bike.name }}"></a>
+                    <h3>{{ bike.name }}</h3>
+                    <p>₹{{ bike.price_per_day|floatformat:0 }}/day</p>
+                    <a href="{% url 'book_bike' bike.id %}">Rent Now</a>
+                </div>
+                {% empty %}
+                <p class="text-center w-100">No premium bikes available currently.</p>
+                {% endfor %}
+            </div>
+        </section>
+        <!--bike buy End-->
+        <!--Blog section-->
+        <section class="blog-section">
+            <h2 class="text-dark">Latest Updates</h2>
+            <div class="blog-container">
+                <div class="blog-card">
+                    <img loading="lazy" src="{% static 'image/blog1.png' %}" alt="Bike Rental">
+                    <div class="blog-content">
+                        <h3>Things to Check Before Renting a Bike</h3>
+                        <p>Always check the bike condition, fuel level,
+                            brakes and documents before starting your ride.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Blog section end-->
+        <!--area section start-->
+        <section class="location">
+            <h2>Bike Rental Services Across Lucknow</h2>
+            <div class="location-box">
+<div class="place"><a class="card-link" href="{% url 'pricing' %}"><img loading="lazy" src="{% static 'image/JANKIPURAM.jpg' %}" alt="Jankipuram"><p>Jankipuram</p></a></div>
+<div class="place"><a class="card-link" href="{% url 'pricing' %}"><img loading="lazy" src="{% static 'image/aliganj.jpg' %}" alt="Aliganj"><p>Aliganj</p></a></div>
+<div class="place"><a class="card-link" href="{% url 'pricing' %}"><img loading="lazy" src="{% static 'image/gomtinagar.jpg' %}" alt="Gomti Nagar"><p>Gomti Nagar</p></a></div>
+<div class="place"><a class="card-link" href="{% url 'pricing' %}"><img loading="lazy" src="{% static 'image/indranagar.jpg' %}" alt="Indira Nagar"><p>Indira Nagar</p></a></div>
+<div class="place"><a class="card-link" href="{% url 'pricing' %}"><img loading="lazy" src="{% static 'image/charbagh.jpg' %}" alt="Charbagh"><p>Charbagh</p></a></div>
+<div class="place"><a class="card-link" href="{% url 'pricing' %}"><img loading="lazy" src="{% static 'image/hatarajganj.jpg' %}" alt="Hazratganj"><p>Hazratganj</p></a></div>
+</div>
+        </section>
+        <!--area section end-->
+    </main>
+    
+
+    {% endblock %}

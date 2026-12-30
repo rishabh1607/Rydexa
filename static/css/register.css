@@ -1,0 +1,219 @@
+
+
+
+.register-page{
+
+    width:100%;
+    height:100vh;
+
+    background:url("../image/loginbg.png") no-repeat center center;
+
+    background-size:cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+}
+
+
+.register-page:before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.55);
+
+}
+
+
+
+.register-box{
+
+    width:380px;
+
+    padding:25px;
+
+    background:rgba(20,20,20,.75);
+
+    border-radius:15px;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.5);
+
+    position:relative;
+
+}
+
+
+
+.register-box h1{
+
+    color:white;
+
+    font-size:32px;
+
+    margin-bottom:5px;
+
+}
+
+
+.register-subtitle{
+
+    color:#ddd;
+
+    font-size:14px;
+
+    margin-bottom:18px;
+
+}
+
+
+
+.register-box input[type="text"],
+.register-box input[type="email"],
+.register-box input[type="password"]{
+
+    width:100%;
+
+    height:40px;
+
+    padding:0 12px;
+
+    margin-bottom:10px;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:7px;
+
+    color:white;
+
+    outline:none;
+
+}
+
+
+
+.register-box input::placeholder{
+
+    color:#ccc;
+
+}
+
+
+
+.terms{
+
+    color:white;
+
+    font-size:13px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    margin:8px 0 15px;
+
+}
+
+
+
+.terms input{
+
+    width:auto !important;
+
+}
+
+
+
+.register-btn{
+
+    width:100%;
+
+    height:42px;
+
+    background:#ff7200;
+
+    color:white;
+
+    border:none;
+
+    border-radius:7px;
+
+    font-size:16px;
+
+}
+
+
+
+.register-divider{
+
+    color:#ddd;
+
+    text-align:center;
+
+    margin:15px 0;
+
+}
+
+
+
+.register-social{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+
+.register-social button{
+
+    width:50%;
+
+    height:38px;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    color:white;
+
+    border-radius:7px;
+
+}
+
+
+
+.register-bottom{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:14px;
+
+    margin-top:15px;
+
+}
+
+
+.register-bottom a{
+
+    color:#ff8c2a;
+
+    text-decoration:none;
+
+}

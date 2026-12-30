@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/about.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>About Rydexa</h1><p>Ride more, pay less</p></header>
+    <main>
+        <section class="about">
+            <div class="about-left">
+                <h1>ABOUT RYDEXA</h1>
+                <p>Rydexa is a trusted bike rental platform based in Lucknow, created to
+                    make daily travel simple, affordable, and hassle-free. Whether you're
+                    commuting to work, exploring the city, or planning a weekend ride,
+                    Rydexa offers clean, well-maintained bikes at budget-friendly prices.</p>
+                <p>We believe everyone deserves a smooth riding experience without the
+                    burden of owning a vehicle. Our goal is to provide safe, reliable, and
+                    convenient bike rentals with an easy booking process and excellent
+                    customer support.</p>
+                <h3 class="text-success">Ride More. Pay Less.</h3>
+            </div>
+            <div class="about-right">
+                <div class="box story">
+                    <img loading="lazy" src="{% static 'image/story.png' %}" alt="our story,,">
+                    <div class="overlayy">OUR STORY</div>
+                </div>
+                <div class="box mission">
+                    <img loading="lazy" src="{% static 'image/mission.png' %}" alt="">
+                    <div class="overlayy">OUR MISSION</div>
+                </div>
+                <div class="box ride">
+                    <video src="{% static 'image/ktm video.mp4' %}" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="box vision">
+                    <img loading="lazy" src="{% static 'image/vision.png' %}" alt="">
+                    <div class="overlayy">OUR VISION</div>
+                </div>
+            </div>
+        </section>
+        <section class="suraj">
+            <div class=" col-xl-6 story-img">
+                <img loading="lazy" src="{% static 'image/story.png' %}" alt="Rydexa Team">
+            </div>
+            <div class=" col-xl-6 story-content">
+                <h2>Our Story</h2>
+                <div class="line"></div>
+                <p> Rydexa was started with one simple goal—to make bike rentals easy,
+                    affordable, and reliable for everyone in Lucknow. We wanted to give
+                    students, professionals, and travelers a convenient way to ride without
+                    the expense of owning a bike.</p>
+                <p>From premium sports bikes to comfortable daily rides, every vehicle is
+                    regularly maintained for safety and performance. Our easy booking
+                    process, transparent pricing, and dedicated customer support make every
+                    ride smooth and hassle-free.</p>
+                <p class="tagline"> Ride More. Pay Less.</p>
+            </div>
+        </section>
+        <section class="mohan">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <div class="line"></div>
+                <p>At Rydexa, our mission is to provide safe, affordable, and hassle-free
+                    bike rental services for students, professionals, and travelers in
+                    Lucknow. We are committed to making daily commuting simple through
+                    well-maintained bikes, transparent pricing, and a quick booking
+                    experience.</p>
+                <p>We aim to build trust by delivering quality service, reliable support,
+                    and a smooth riding experience for every customer.</p>
+                <p class="tagline">Ride More. Pay Less.</p>
+            </div>
+            <div class="mission-img">
+                <img loading="lazy" src="{% static 'image/mission.png' %}" alt="Our Mission">
+            </div>
+        </section>
+        <section class="vision-section">
+            <div class="vision-img">
+                <img loading="lazy" src="{% static 'image/vision.png' %}" alt="Our Vision">
+            </div>
+            <div class="vision-content">
+                <h2>Our Vision</h2>
+                <div class="line"></div>
+                <p>Our vision is to become Lucknow's most trusted bike rental platform by
+                    providing premium bikes, affordable prices, and a smooth booking
+                    experience. We aim to make every ride comfortable, safe, and easily
+                    accessible for students, professionals, and travelers.</p>
+                <p> Rydexa believes that everyone deserves the freedom to travel without
+                    the burden of owning a vehicle. We are committed to delivering quality
+                    service and creating memorable riding experiences for every customer.</p>
+                <p class="tagline"> Ride More. Pay Less.</p>
+            </div>
+        </section>
+    </main>
+{% endblock %}

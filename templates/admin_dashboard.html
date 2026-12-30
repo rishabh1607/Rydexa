@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<header class="page-hero"><h1>Admin Panel</h1><p>Bookings, bikes and users</p></header>
+<main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-dark mb-1">Admin Dashboard</h1>
+            <p class="text-muted">Manage ride requests, catalog bikes, and view users.</p>
+        </div>
+        <div>
+            <a href="/admin/Rydexa_admin/faq/" class="btn btn-success me-2">Answer Questions</a>
+            <a href="/admin/" class="btn btn-outline-dark shadow-sm px-4 py-2" target="_blank">
+                <i class="fa-solid fa-gears me-2"></i> Django Backend Admin
+            </a>
+        </div>
+    </div>
+
+    <!-- Summary Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center h-100 bg-white" style="border-radius: 16px;">
+                <div class="rounded-circle bg-success bg-opacity-10 text-success mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="fa-solid fa-indian-rupee-sign fs-4"></i>
+                </div>
+                <span class="text-muted small d-block mb-1">Total Revenue</span>
+                <h3 class="fw-bold text-dark mb-0">₹{{ total_revenue|floatformat:0 }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center h-100 bg-white" style="border-radius: 16px;">
+                <div class="rounded-circle bg-primary bg-opacity-10 text-primary mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="fa-solid fa-calendar-check fs-4"></i>
+                </div>
+                <span class="text-muted small d-block mb-1">Active Bookings</span>
+                <h3 class="fw-bold text-dark mb-0">{{ active_bookings }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center h-100 bg-white" style="border-radius: 16px;">
+                <div class="rounded-circle bg-warning bg-opacity-10 text-warning mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="fa-solid fa-users fs-4"></i>
+                </div>
+                <span class="text-muted small d-block mb-1">Customers</span>
+                <h3 class="fw-bold text-dark mb-0">{{ total_users }}</h3>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center h-100 bg-white" style="border-radius: 16px;">
+                <div class="rounded-circle bg-info bg-opacity-10 text-info mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                    <i class="fa-solid fa-motorcycle fs-4"></i>
+                </div>
+                <span class="text-muted small d-block mb-1">Bikes Fleet</span>
+                <h3 class="fw-bold text-dark mb-0">{{ total_bikes }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Tabs -->
+    <div class="card border-0 shadow-sm bg-white mb-4" style="border-radius: 16px;">
+        <div class="card-header bg-transparent border-0 pt-4 px-4">
+            <ul class="nav nav-pills" id="adminTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active px-4 py-2 fw-semibold" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings-panel" type="button" role="tab" style="border-radius: 8px;">
+                        <i class="fa-solid fa-clipboard-list me-2"></i> Bookings Flow
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link px-4 py-2 fw-semibold ms-2" id="bikes-tab" data-bs-toggle="tab" data-bs-target="#bikes-panel" type="button" role="tab" style="border-radius: 8px;">
+                        <i class="fa-solid fa-motorcycle me-2"></i> Manage Bikes Catalog
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link px-4 py-2 fw-semibold ms-2" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-panel" type="button" role="tab" style="border-radius: 8px;">
+                        <i class="fa-solid fa-users me-2"></i> User Directory
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card-body p-4">
+            <div class="tab-content" id="adminTabsContent">
+                
+                <!-- Tab 1: Bookings Verification -->
+                <div class="tab-pane fade show active" id="bookings-panel" role="tabpanel">
+                    <h4 class="fw-bold text-dark mb-4">Ride Bookings Verification Queue</h4>
+                    
+                    {% if bookings %}
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="py-3 border-0">Booking ID</th>
+                                    <th class="py-3 border-0">Customer Details</th>
+                                    <th class="py-3 border-0">Bike Model</th>
+                                    <th class="py-3 border-0">Dates</th>
+                                    <th class="py-3 border-0">Total Price</th>
+                                    <th class="py-3 border-0">Status</th>
+                                    <th class="py-3 border-0 text-center">Verification Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in bookings %}
+                                <tr>
+                                    <td class="py-3 fw-bold text-muted">#{{ booking.id }}</td>
+                                    <td class="py-3">
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold text-dark">{{ booking.user.first_name }} {{ booking.user.last_name }}</span>
+                                            <span class="text-muted small">{{ booking.user.email }}</span>
+                                            <span class="text-success small fw-semibold">{{ booking.user.profile.mobile_number }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 fw-medium text-dark">{{ booking.bike.name }}</td>
+                                    <td class="py-3">
+                                        <span class="text-secondary small">{{ booking.start_date }} to {{ booking.end_date }}</span>
+                                    </td>
+                                    <td class="py-3 fw-bold text-dark">₹{{ booking.total_cost|floatformat:0 }}</td>
+                                    <td class="py-3">
+                                        {% if booking.status == 'pending' %}
+                                            <span class="badge bg-warning bg-opacity-10 text-warning fw-bold px-3 py-2 rounded-pill">Pending Verification</span>
+                                        {% elif booking.status == 'confirmed' %}
+                                            <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill">Verified & Active</span>
+                                        {% elif booking.status == 'completed' %}
+                                            <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-pill">Completed</span>
+                                        {% else %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger fw-bold px-3 py-2 rounded-pill">Cancelled</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3 text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            {% if booking.status == 'pending' %}
+                                                <form method="post" action="{% url 'admin_booking_action' booking.id 'confirm' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-success px-3" style="border-radius: 6px;">
+                                                    <i class="fa-solid fa-check me-1"></i> Verify & Confirm
+                                                </button></form>
+                                                <form method="post" action="{% url 'admin_booking_action' booking.id 'cancel' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger px-3" style="border-radius: 6px;">
+                                                    Cancel
+                                                </button></form>
+                                            {% elif booking.status == 'confirmed' %}
+                                                <form method="post" action="{% url 'admin_booking_action' booking.id 'complete' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-primary px-3" style="border-radius: 6px;">
+                                                    <i class="fa-solid fa-flag-checkered me-1"></i> Complete Trip
+                                                </button></form>
+                                                <form method="post" action="{% url 'admin_booking_action' booking.id 'cancel' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger px-3" style="border-radius: 6px;">
+                                                    Cancel
+                                                </button></form>
+                                            {% else %}
+                                                <span class="text-muted small">-</span>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-center py-5 text-muted">No bookings made by users yet.</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Tab 2: Manage Bikes (Add/Delete) -->
+                <div class="tab-pane fade" id="bikes-panel" role="tabpanel">
+                    <div class="row g-4">
+                        <!-- Left: Add Bike Form -->
+                        <div class="col-lg-5">
+                            <div class="p-4 bg-light rounded-4 border border-secondary border-opacity-10">
+                                <h4 class="fw-bold text-dark mb-3">Add Bike to Fleet</h4>
+                                <form action="{% url 'admin_add_bike' %}" method="POST">
+                                    {% csrf_token %}
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label small fw-semibold text-secondary">Bike Name</label>
+                                        <input type="text" class="form-control" id="name" name="name" placeholder="e.g. Harley Davidson" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bike_type" class="form-label small fw-semibold text-secondary">Category</label>
+                                        <select class="form-select" id="bike_type" name="bike_type">
+                                            <option value="premium">Premium Sports</option>
+                                            <option value="standard" selected>Standard Commuter</option>
+                                            <option value="scooty">Scooty / Moped</option>
+                                        </select>
+                                    </div>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col">
+                                            <label for="price_per_day" class="form-label small fw-semibold text-secondary">Price/Day (₹)</label>
+                                            <input type="number" step="0.01" class="form-control" id="price_per_day" name="price_per_day" placeholder="1200" required>
+                                        </div>
+                                        <div class="col">
+                                            <label for="image_name" class="form-label small fw-semibold text-secondary">Image File Name</label>
+                                            <input type="text" class="form-control" id="image_name" name="image_name" placeholder="bike1.png">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label small fw-semibold text-secondary">Description</label>
+                                        <textarea class="form-control" id="description" name="description" rows="3" placeholder="Features, specifications, mileage..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100 py-2 fw-semibold" style="border-radius: 8px;">
+                                        Add Bike to Catalog
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <!-- Right: Bikes List -->
+                        <div class="col-lg-7">
+                            <h4 class="fw-bold text-dark mb-3">Current Catalog Fleet</h4>
+                            <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                                <table class="table align-middle table-hover">
+                                    <thead class="table-light sticky-top">
+                                        <tr>
+                                            <th class="py-2 border-0">Bike</th>
+                                            <th class="py-2 border-0">Category</th>
+                                            <th class="py-2 border-0">Price/Day</th>
+                                            <th class="py-2 border-0 text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for bike in bikes %}
+                                        <tr>
+                                            <td class="py-2">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img loading="lazy" src="{% static 'image/' %}{{ bike.image_name }}" alt="" class="rounded bg-light" style="width: 50px; height: 35px; object-fit: contain;">
+                                                    <span class="fw-bold text-dark">{{ bike.name }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-2 text-capitalize small">{{ bike.bike_type }}</td>
+                                            <td class="py-2 fw-semibold text-success">₹{{ bike.price_per_day|floatformat:0 }}</td>
+                                            <td class="py-2 text-center">
+                                                <form method="post" action="{% url 'admin_delete_bike' bike.id %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete {{ bike.name|escapejs }} from the fleet?')">
+                                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                                </button></form>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center py-4 text-muted">No bikes in database.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Users Directory -->
+                <div class="tab-pane fade" id="users-panel" role="tabpanel">
+                    <h4 class="fw-bold text-dark mb-4">Registered Customers Directory</h4>
+                    
+                    {% if users %}
+                    <div class="table-responsive">
+                        <table class="table align-middle table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="py-3 border-0">Username/Email</th>
+                                    <th class="py-3 border-0">Full Name</th>
+                                    <th class="py-3 border-0">Mobile Number</th>
+                                    <th class="py-3 border-0">Registered Date</th>
+                                    <th class="py-3 border-0 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                <tr>
+                                    <td class="py-3 fw-bold text-dark">{{ user.username }}</td>
+                                    <td class="py-3 text-secondary">{{ user.first_name }} {{ user.last_name }}</td>
+                                    <td class="py-3 text-success fw-semibold">{{ user.profile.mobile_number|default:"-" }}</td>
+                                    <td class="py-3 text-muted small">{{ user.date_joined|date:"d M Y, h:i A" }}</td>
+                                    <td class="py-3 text-center">
+                                        <span class="badge bg-success bg-opacity-10 text-success px-2 py-1 rounded-pill">Active</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-center py-5 text-muted">No customers registered on the platform yet.</p>
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

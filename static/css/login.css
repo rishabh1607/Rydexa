@@ -1,0 +1,261 @@
+
+
+
+
+
+/* main background */
+
+.login-page{
+    height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.55);
+}
+
+
+/* login card */
+
+.login-box{
+
+    width:400px;
+    padding:35px;
+
+    background:rgba(20,20,20,0.75);
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+
+}
+
+
+/* heading */
+
+.login-box h1{
+
+    color:white;
+    font-size:42px;
+    margin-bottom:10px;
+
+}
+
+
+.subtitle{
+
+    color:#cccccc;
+    font-size:16px;
+    margin-bottom:25px;
+
+}
+
+
+/* input */
+
+.login-box input[type="text"],
+.login-box input[type="password"]{
+
+    width:100%;
+    height:48px;
+
+    padding:0 15px;
+
+    margin-bottom:18px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.25);
+
+    border-radius:8px;
+
+    color:white;
+
+    font-size:15px;
+
+    outline:none;
+
+}
+
+
+.login-box input::placeholder{
+
+    color:#bbbbbb;
+
+}
+
+
+/* password eye */
+
+.password-wrapper{
+
+    position:relative;
+
+}
+
+
+.eye-icon{
+
+    position:absolute;
+
+    right:15px;
+
+    top:13px;
+
+    color:#ff7200;
+
+    cursor:pointer;
+
+}
+
+
+/* remember and forgot */
+
+.row-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+
+.remember-me{
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+
+.remember-me input{
+
+    width:auto;
+
+    height:auto;
+
+}
+
+
+.forgot-link{
+
+    color:#ff8c2a;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+}
+
+
+/* sign in button */
+
+.signin-btn{
+
+    width:100%;
+
+    height:48px;
+
+    background:#ff7200;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+
+
+.signin-btn:hover{
+
+    background:#e86100;
+
+}
+
+
+/* divider */
+
+.divider{
+
+    text-align:center;
+
+    color:#cccccc;
+
+    margin:25px 0;
+
+}
+
+
+/* social buttons */
+
+.social-row{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+
+.social-btn{
+
+    width:50%;
+
+    height:45px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    color:white;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+}
+
+
+.social-btn:hover{
+
+    background:rgba(255,255,255,0.18);
+
+}
+
+
+/* bottom text */
+
+.signup-text{
+
+    text-align:center;
+
+    color:white;
+
+    margin-top:25px;
+
+    font-size:15px;
+
+}
+
+
+.signup-text a{
+
+    color:#ff8c2a;
+
+    text-decoration:none;
+
+}

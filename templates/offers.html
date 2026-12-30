@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link href="{% static 'css/offers.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<header class="page-hero"><h1>Offers</h1><p>Coupons and deals</p></header>
+    <main>
+        <section class="coupon-section">
+            <h2 class="title text-success">Discount Coupons</h2>
+            <div class="coupon-container">
+                <!-- Card 1 -->
+                <div class="coupon-card">
+                    <div class="coupon-top">
+                        <img loading="lazy" src="{% static 'image/WhatsApp Image 2026-07-12 at 22.10.14.jpeg' %}" alt="Bike Image">
+                    </div>
+                    <div class="coupon-body">
+                        <h3>Flat 10% Cashback on Bike Rentals</h3>
+                        <p class="expire">Expires on 31.07.2026</p>
+                        <div class="coupon-code">
+                            RENTBIKE10
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="coupon-card">
+                    <div class="coupon-top">
+                        <img loading="lazy" src="{% static 'image/piyush white car.jpeg' %}" alt="Car Image">
+                    </div>
+                    <div class="coupon-body">
+                        <h3>Flat 20% Cashback on Monthly Car Rentals</h3>
+                        <p class="expire">Expires on 30.05.2026</p>
+                        <div class="coupon-code">
+                            SELFDRIVE20
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="coupon-card">
+                    <div class="coupon-top">
+                        <img loading="lazy" src="{% static 'image/ktm390.jpg' %}" alt="Car Image">
+                    </div>
+                    <div class="coupon-body">
+                        <h3>Flat 15% Cashback on Bike Rentals</h3>
+                        <p class="expire">Expires on 31.07.2026</p>
+                        <div class="coupon-code">
+                            RENTCAR15
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+   
