@@ -133,3 +133,12 @@ else:
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
+
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.vercel.app']
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+DEBUG = os.name == 'nt'
+
+if os.name != 'nt' and os.environ.get('DATABASE_URL'):
+    import dj_database_url
+    DATABASES = {'default': dj_database_url.config(conn_max_age=0)}
