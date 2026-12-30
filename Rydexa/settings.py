@@ -123,11 +123,13 @@ STATICFILES_DIRS=[
     BASE_DIR/'static'
 ]
 
-import dj_database_url
-
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.vercel.app']
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-
-if os.environ.get('DATABASE_URL'):
+# Windows (local) par SQLite, server (Linux) par PostgreSQL
+if os.name != 'nt' and os.environ.get('DATABASE_URL'):
     DATABASES = {'default': dj_database_url.config(conn_max_age=0)}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
